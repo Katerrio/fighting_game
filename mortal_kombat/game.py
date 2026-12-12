@@ -2,6 +2,8 @@ class HealthMixIn():
     def take_damage(self, amount):
         if self.health > 0:
             self.health = self.health - amount
+            if self.health < 0:
+                self.health = 0 
 
     def heal(self, recovery):
         if self.health > 0:
