@@ -7,14 +7,18 @@ class HealthMixIn():
         if self.health > 0:
             self.health = self.health + recovery
             
-class Player(HealthMixIn):
+class AttackMixIn():
+    def attack(self, target):
+        target.take_damage(self.damage)
+            
+class Player(HealthMixIn, AttackMixIn):
     def __init__(self, name):
         self.name = name
         self.health = 100
         self.damage = 2
         self.recovery = 4
         
-class Enemy(HealthMixIn):
+class Enemy(HealthMixIn, AttackMixIn):
     def __init__(self, name):
         self.name = name
         self.health = 150
