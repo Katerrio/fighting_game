@@ -43,7 +43,7 @@ class Game():
             print(f"{self.enemy.name} health is now {self.enemy.health}")
             self.enemy.attack(self.player)
             print(f"{self.enemy.name} attacks {self.player.name}")
-            print(f"{self.player.name} health is now {self.enemy.health}")
+            print(f"{self.player.name} health is now {self.player.health}")
         if self.player.health <= 0 and self.enemy.health <= 0:
             print("A draw has occured")
         elif self.player.health <= 0:
